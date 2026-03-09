@@ -33,6 +33,15 @@ const geojsonToExcelBuffer = (geojson) => {
   });
 };
 
+const polygonToWKT = (coordinates) => {
+  const ring = coordinates[0]
+    .map(coord => `${coord[0]} ${coord[1]}`)
+    .join(",");
+
+  return `POLYGON((${ring}))`;
+};
+
 module.exports = {
   geojsonToExcelBuffer,
+  polygonToWKT
 };

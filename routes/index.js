@@ -10,6 +10,7 @@ const Cconvert = require("../controller/convert-controller");
 router.get("/", Cmain.getHome);
 
 // Convert
-router.post("/convert/file", upload.single("geojson"), Cconvert.convert_file);
+router.post("/convert/excel", upload.single("geojson"), Cconvert.convert_excel);
+router.post("/convert/mysql/desa", upload.single("geojson"), Cconvert.convert_tb_desa);
 
 module.exports = router;
